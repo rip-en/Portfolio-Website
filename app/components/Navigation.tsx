@@ -1,68 +1,83 @@
 'use client'
 
-import { useState, useEffect, useMemo } from 'react'
-import { Sun, Moon } from 'lucide-react'
-import { PillNav, type PillNavItem } from './PillNav'
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { PixelSprite } from './pixel/PixelSprite'
 
-const navItems: PillNavItem[] = [
-  { label: 'Projects', href: '/#projects' },
-  { label: 'Skills', href: '/#skills' },
-  { label: 'Photo', href: '/jpg' },
+const items = [
+  { label: 'Work', hash: '#work' },
+  { label: 'About', hash: '#about' },
+  { label: 'Photography', hash: '#photography' },
+  { label: 'Contact', hash: '#contact' },
 ]
 
-/** Pill track (--base) vs hover fill; hover label must contrast with --base */
-function pillNavColors(isDark: boolean) {
-  return {
-    baseColor: isDark ? '#101010' : '#ffffff',
-    pillColor: isDark ? '#ececec' : '#0a0a0a',
-    pillTextColor: isDark ? '#101010' : '#ffffff',
-    /** Text on expanded circle (circle uses --base); light on dark track, dark on light track */
-    hoveredPillTextColor: isDark ? '#f5f5f5' : '#0a0a0a',
-  }
-}
-
 export default function Navigation() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('dark')
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const savedTheme = (localStorage.getItem('theme') as 'light' | 'dark') || 'dark'
-    setTheme(savedTheme)
-    document.documentElement.classList.toggle('dark', savedTheme === 'dark')
-  }, [])
+    setOpen(false)
+  }, [pathname])
 
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark'
-    setTheme(newTheme)
-    localStorage.setItem('theme', newTheme)
-    document.documentElement.classList.toggle('dark', newTheme === 'dark')
-  }
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
 
-  const isDark = theme === 'dark'
-  const colors = useMemo(() => pillNavColors(isDark), [isDark])
+  const hrefFor = (hash: string) => (pathname === '/' ? hash : `/${hash}`)
 
   return (
-    <header className="pointer-events-none fixed left-0 right-0 top-0 z-[1000]">
-      <div className="pointer-events-auto mx-auto flex max-w-6xl items-start justify-between gap-3 px-4 pt-4 md:items-center md:px-8">
-        <PillNav
-          logoHref="/"
-          items={navItems}
-          {...colors}
-          className="min-w-0 flex-1"
-        />
+    <header className="sticky top-0 z-50 border-b border-[var(--outline)] bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] backdrop-blur-md">
+      <div className="site-container flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-2.5 text-[var(--on)]">
+          <PixelSprite name="logo" size={28} />
+          <span className="font-pixel text-sm tracking-wide">ENAZ</span>
+        </Link>
+
+        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+          {items.map((item) => (
+            <a
+              key={item.hash}
+              href={hrefFor(item.hash)}
+              className="rounded-full px-3 py-2 text-sm text-[var(--muted)] transition-colors duration-150 hover:bg-[var(--surface-high)] hover:text-[var(--on)] motion-reduce:transition-none"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
         <button
           type="button"
-          onClick={toggleTheme}
-          aria-label="Toggle theme"
-          className="pointer-events-auto flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full border transition-colors duration-200 hover:opacity-90"
-          style={{
-            borderColor: isDark ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.1)',
-            background: isDark ? '#101010' : '#ffffff',
-            color: isDark ? '#e5e5e5' : '#404040',
-          }}
+          className="h-11 rounded-full px-3 text-sm text-[var(--on)] md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          onClick={() => setOpen((value) => !value)}
         >
-          {isDark ? <Sun size={16} strokeWidth={1.75} /> : <Moon size={16} strokeWidth={1.75} />}
+          {open ? 'Close' : 'Menu'}
         </button>
       </div>
+
+      {open && (
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-[var(--outline)] md:hidden">
+          <div className="site-container flex flex-col py-2">
+            {items.map((item) => (
+              <a
+                key={item.hash}
+                href={hrefFor(item.hash)}
+                className="rounded-xl px-2 py-3 text-base text-[var(--on)] hover:bg-[var(--surface-high)]"
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
   )
 }

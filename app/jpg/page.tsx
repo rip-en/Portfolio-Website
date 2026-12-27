@@ -17,7 +17,7 @@ export default function PhotographyPage() {
   const isEmpty = photos.length === 0 && videos.length === 0
 
   return (
-    <div className="relative min-h-screen bg-neutral-950 text-neutral-100 [overflow-anchor:none]">
+    <div className="relative min-h-screen bg-[var(--bg)] font-mono text-[var(--on)] [overflow-anchor:none]">
       <JpgFloatingBar />
 
       {!isEmpty && (
@@ -27,12 +27,12 @@ export default function PhotographyPage() {
       <Gallery photos={photos} videos={videos} />
 
       {isEmpty && (
-        <p className="absolute inset-0 flex items-center justify-center px-8 text-center font-mono text-sm text-neutral-500 max-w-md mx-auto">
+        <p className="absolute inset-0 mx-auto flex max-w-md items-center justify-center px-8 text-center text-sm text-[var(--muted)]">
           Add photos or{' '}
-          <code className="mx-1 text-neutral-300">.mp4</code> clips to{' '}
-          <code className="mx-1 text-neutral-300">public/images/jpg</code>
+          <code className="mx-1 text-[var(--on)]">.mp4</code> clips to{' '}
+          <code className="mx-1 text-[var(--on)]">public/images/jpg</code>
           , then run{' '}
-          <code className="mx-1 text-neutral-300">npm run photos:manifest</code>
+          <code className="mx-1 text-[var(--on)]">npm run photos:manifest</code>
           .
         </p>
       )}

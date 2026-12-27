@@ -32,15 +32,15 @@ function GalleryEnd() {
   }
 
   return (
-    <footer className="mt-20 border-t border-white/[0.06] md:mt-28">
-      <div className="flex flex-col gap-6 py-16 sm:flex-row sm:items-center sm:justify-between md:py-20">
-        <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-neutral-600">
+    <footer className="mt-16 border-t border-[var(--line)] md:mt-20">
+      <div className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-[var(--muted)]">
           End of portfolio
         </p>
         <button
           type="button"
           onClick={handleBackToTop}
-          className="group inline-flex shrink-0 items-center gap-2 self-start font-mono text-[11px] tracking-wide text-neutral-400 transition-colors hover:text-neutral-200"
+          className="group inline-flex shrink-0 items-center gap-2 self-start text-sm text-[var(--muted)] transition-colors hover:text-[var(--signal)]"
         >
           <ArrowUp
             size={14}
@@ -88,7 +88,7 @@ export function Gallery({ photos, videos }: Props) {
           {hasVideos && (
             <h2
               id="gallery-photos-heading"
-              className="gallery-section-in mb-8 md:mb-10 px-4 font-mono text-[11px] uppercase tracking-[0.32em] text-neutral-500 text-center"
+              className="gallery-section-in mb-8 px-4 text-center text-sm text-[var(--muted)] md:mb-10"
             >
               Photography
             </h2>

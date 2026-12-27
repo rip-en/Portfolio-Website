@@ -1,28 +1,31 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { IBM_Plex_Mono, Silkscreen } from 'next/font/google'
 import './globals.css'
-import { ConditionalNav } from './components/ConditionalNav'
-import { ConditionalFooter } from './components/ConditionalFooter'
 
-const inter = Inter({ 
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
-  variable: '--font-inter',
+  display: 'swap',
+  weight: ['400', '500'],
+  variable: '--font-ibm-plex-mono',
 })
 
-const jetbrainsMono = JetBrains_Mono({ 
+const silkscreen = Silkscreen({
   subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
+  display: 'swap',
+  weight: ['400', '700'],
+  variable: '--font-silkscreen',
 })
 
 export const metadata: Metadata = {
-  title: 'Ebrahim Nazmul | Freelance Developer',
-  description: 'Ebrahim Nazmul — freelance developer. Web, games, and AI-driven products.',
-  keywords: 'Ebrahim Nazmul, Freelance Developer, Web Development, Unity, C#, AI',
+  title: 'Ebrahim Nazmul',
+  description:
+    'Full-stack developer based in London, working across web applications, AI, esports and more.',
+  keywords: 'Ebrahim Nazmul, Developer, Web Development, AI, Esports, Photography',
   authors: [{ name: 'Ebrahim Nazmul' }],
 }
 
 export const viewport: Viewport = {
-  themeColor: '#000000',
+  themeColor: '#0b0c0a',
   width: 'device-width',
   initialScale: 1,
 }
@@ -33,16 +36,18 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${ibmPlexMono.variable} ${silkscreen.variable}`}>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className="font-sans">
-        <ConditionalNav />
-        <main>{children}</main>
-        <ConditionalFooter />
+      <body>
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-[var(--signal)] focus:px-3 focus:py-2 focus:text-sm focus:text-[var(--bg)]"
+        >
+          Skip to content
+        </a>
+        <main id="content">{children}</main>
       </body>
     </html>
   )

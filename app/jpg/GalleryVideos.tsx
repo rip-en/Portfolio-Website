@@ -18,7 +18,7 @@ export function GalleryVideos({ videos, showDivider }: Props) {
     >
       <h2
         id="gallery-videos-heading"
-        className="gallery-section-in mb-10 font-mono text-[11px] uppercase tracking-[0.32em] text-neutral-500 md:mb-12"
+        className="gallery-section-in mb-10 text-sm text-[var(--muted)] md:mb-12"
       >
         Videography
       </h2>
@@ -36,7 +36,7 @@ export function GalleryVideos({ videos, showDivider }: Props) {
       </ul>
 
       {showDivider && (
-        <div className="mt-16 h-px w-full bg-white/[0.06] md:mt-20" aria-hidden />
+        <div className="mt-16 h-px w-full bg-[var(--outline)] md:mt-20" aria-hidden />
       )}
     </section>
   )
