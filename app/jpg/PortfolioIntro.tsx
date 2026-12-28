@@ -17,7 +17,7 @@ export function PortfolioIntro({ photoCount, videoCount }: Props) {
   }
 
   return (
-    <header className="portfolio-intro mx-auto max-w-6xl px-6 pb-10 pt-6 md:px-10 md:pb-12">
+    <header className="portfolio-intro jpg-intro mx-auto max-w-6xl pb-10 pt-6 md:pb-12">
       <h1
         className="portfolio-intro__line md-h1"
         style={{ '--intro-i': 0 } as CSSProperties}

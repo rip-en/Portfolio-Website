@@ -17,7 +17,7 @@ function stableGalleryItems(photos: PortfolioPhoto[]): GalleryItem[] {
 }
 
 const GALLERY_SIZES =
-  '(max-width: 640px) 100vw, (max-width: 900px) 50vw, (max-width: 1280px) 33vw, min(25vw, 520px)'
+  '(max-width: 640px) calc(100vw - 1rem), (max-width: 900px) 50vw, (max-width: 1280px) 33vw, min(25vw, 520px)'
 
 const PRIORITY_IMAGE_COUNT = 4
 
@@ -40,7 +40,7 @@ function GalleryEnd() {
         <button
           type="button"
           onClick={handleBackToTop}
-          className="group inline-flex shrink-0 items-center gap-2 self-start text-sm text-[var(--muted)] transition-colors hover:text-[var(--signal)]"
+          className="group inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-sm text-[var(--muted)] transition-colors hover:text-[var(--signal)]"
         >
           <ArrowUp
             size={14}
@@ -74,7 +74,7 @@ export function Gallery({ photos, videos }: Props) {
 
   return (
     <div className="pb-20 md:pb-28">
-      <div className="mx-auto max-w-5xl px-6 md:px-10">
+      <div className="jpg-gallery-block mx-auto max-w-5xl">
         {hasVideos && (
           <GalleryVideos videos={videos} showDivider={hasPhotos} />
         )}
@@ -82,7 +82,7 @@ export function Gallery({ photos, videos }: Props) {
 
       {hasPhotos && (
         <section
-          className="mx-auto max-w-[2000px] px-2 sm:px-3 md:px-4"
+          className="jpg-photos mx-auto max-w-[2000px]"
           aria-labelledby={hasVideos ? 'gallery-photos-heading' : undefined}
         >
           {hasVideos && (
@@ -109,7 +109,7 @@ export function Gallery({ photos, videos }: Props) {
         </section>
       )}
 
-      <div className="mx-auto max-w-5xl px-6 md:px-10">
+      <div className="jpg-gallery-block mx-auto max-w-5xl">
         <GalleryEnd />
       </div>
     </div>

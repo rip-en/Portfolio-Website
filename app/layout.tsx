@@ -28,6 +28,7 @@ export const viewport: Viewport = {
   themeColor: '#0b0c0a',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 }
 
 export default function RootLayout({
@@ -39,6 +40,11 @@ export default function RootLayout({
     <html lang="en" className={`${ibmPlexMono.variable} ${silkscreen.variable}`}>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('typewriter-js')",
+          }}
+        />
       </head>
       <body>
         <a

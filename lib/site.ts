@@ -76,11 +76,52 @@ export const projects: readonly Project[] = [
     links: [{ kind: 'live', href: 'https://www.playunite.pro' }],
   },
   {
-    slug: 'fics-planner',
-    name: 'FICS Planner',
+    slug: 'playchampions',
+    name: 'PlayChampionsPro',
     number: '03',
     year: '2026',
     featured: true,
+    summary: 'Competitive hub for Pokémon Champions, with Battle Tower matchmaking and a public IBP ladder.',
+    overview:
+      'Fan-run competition site for Pokémon Champions. Players verify a Trainer ID, queue for best-of-three sets, report results, and climb a public IBP ranking. Organisers run ticketed events with payments and QR check-in.',
+    features: [
+      'Battle Tower matchmaking',
+      'IBP leaderboard',
+      'Trainer ID verification',
+      'Event tickets and QR check-in',
+    ],
+    technologies: ['Next.js', 'TypeScript', 'Tailwind', 'Supabase', 'Stripe'],
+    image: '/images/playchampions.png',
+    width: 1440,
+    height: 900,
+    links: [{ kind: 'live', href: 'https://www.playchampions.pro' }],
+  },
+  {
+    slug: 'raz-retreats',
+    name: 'Raz Retreats',
+    number: '04',
+    year: '2026',
+    featured: true,
+    summary: 'Retreat booking site for small-group trips, with deposits, a waitlist and an admin desk.',
+    overview:
+      'Public site for Raz Retreats. Guests browse upcoming retreats, send an enquiry, join a waitlist, and pay a deposit. Hosts manage retreats, bookings, FAQs and site content from an admin area.',
+    features: [
+      'Retreat pages and itineraries',
+      'Stripe deposits',
+      'Waitlist and enquiries',
+      'Admin content tools',
+    ],
+    technologies: ['Next.js', 'TypeScript', 'Tailwind', 'Supabase', 'Stripe'],
+    image: '/images/razretreats.png',
+    width: 1440,
+    height: 900,
+    links: [{ kind: 'live', href: 'https://www.razretreats.com' }],
+  },
+  {
+    slug: 'fics-planner',
+    name: 'FICS Planner',
+    year: '2026',
+    featured: false,
     summary: 'A catalog, recipe browser, and factory planner for Satisfactory.',
     overview:
       'A unified catalog, recipe browser, and factory planner for Satisfactory 1.1. The catalog, item details, and production planner sit on one screen.',
@@ -98,6 +139,26 @@ export const projects: readonly Project[] = [
       { kind: 'live', href: 'https://fics-planner.vercel.app' },
       { kind: 'github', href: 'https://github.com/rip-en/FICS-Planner' },
     ],
+  },
+  {
+    slug: 'auxplayer',
+    name: 'AuxPlayer',
+    year: '2026',
+    featured: false,
+    summary: 'Windows taskbar player for Spotify playlists, search and other media apps.',
+    overview:
+      'Fork of Aux that plays Spotify from the Windows taskbar. Playlists, liked songs, search, a queue, saved albums and other Windows players sit in a panel above the taskbar.',
+    features: [
+      'Taskbar playback',
+      'Playlist library and search',
+      'Queue and Spotify devices',
+      'Control of other Windows players',
+    ],
+    technologies: ['Rust', 'WebView2', 'Spotify'],
+    image: '/images/auxplayer.png',
+    width: 1440,
+    height: 900,
+    links: [{ kind: 'github', href: 'https://github.com/rip-en/AuxPlayer' }],
   },
   {
     slug: 'apprentease',
@@ -170,23 +231,23 @@ export function getProject(slug: string) {
 export const skillGroups = [
   {
     title: 'Web',
-    items: ['React', 'Next.js', 'JavaScript', 'HTML/CSS', 'Material UI'],
+    items: ['TypeScript', 'React', 'Next.js', 'JavaScript', 'HTML/CSS', 'Tailwind CSS'],
   },
   {
     title: 'Backend & Data',
-    items: ['Firebase', 'MySQL', 'SQL'],
+    items: ['Supabase', 'PostgreSQL', 'Firebase', 'Stripe', 'Clerk', 'MySQL', 'SQL'],
   },
   {
-    title: 'AI & Data',
-    items: ['Python', 'OpenAI', 'TensorFlow', 'NumPy', 'Matplotlib', 'Data Analysis'],
+    title: 'AI',
+    items: ['Python', 'OpenAI'],
   },
   {
-    title: 'Game Development',
-    items: ['Unity', 'C#', 'Game Design', '3D Modelling'],
+    title: 'Desktop & Games',
+    items: ['Rust', 'Unity', 'C#'],
   },
   {
     title: 'Tools',
-    items: ['Git', 'Vercel', 'VS Code'],
+    items: ['Git', 'GitHub', 'Vercel'],
   },
 ] as const
 
