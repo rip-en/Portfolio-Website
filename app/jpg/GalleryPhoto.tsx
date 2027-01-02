@@ -33,6 +33,7 @@ export function GalleryPhoto({
   const stagger = Math.min(staggerIndex, 10)
   const figureStyle = {
     '--gallery-stagger': stagger,
+    aspectRatio: `${photo.width} / ${photo.height}`,
   } as CSSProperties
 
   return (
@@ -42,57 +43,59 @@ export function GalleryPhoto({
       className={cn(
         'gallery-photo-figure relative w-full break-inside-avoid mb-3 sm:mb-3.5 md:mb-4',
         '[overflow-anchor:none]',
-        ready && 'gallery-photo-figure--revealed'
+        ready && 'gallery-photo-figure--revealed',
+        ready && !priority && 'gallery-photo-figure--inview-load'
       )}
     >
-      {!ready && (
-        <div
-          className="relative w-full overflow-hidden bg-neutral-900/90"
-          style={{
-            aspectRatio: `${photo.width} / ${photo.height}`,
-            ...(blurDataURL
-              ? {
-                  backgroundImage: `url(${blurDataURL})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                }
-              : {}),
-          }}
-          aria-hidden
-        >
-          {blurDataURL ? (
-            <div className="absolute inset-0 backdrop-blur-md" />
-          ) : (
-            <>
-              <div className="absolute inset-0 bg-neutral-800/80" />
-              <div className="gallery-photo-shimmer absolute inset-0" />
-            </>
-          )}
-        </div>
-      )}
+      <div className="relative h-full w-full overflow-hidden bg-neutral-900/90">
+        {!ready && (
+          <div
+            className="absolute inset-0"
+            aria-hidden
+            style={
+              blurDataURL
+                ? {
+                    backgroundImage: `url(${blurDataURL})`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                  }
+                : undefined
+            }
+          >
+            {blurDataURL ? (
+              <div className="absolute inset-0 backdrop-blur-md" />
+            ) : (
+              <>
+                <div className="absolute inset-0 bg-neutral-800/80" />
+                <div className="gallery-photo-shimmer absolute inset-0" />
+              </>
+            )}
+          </div>
+        )}
 
-      {shouldLoad && (
-        <Image
-          src={photo.src}
-          width={photo.width}
-          height={photo.height}
-          alt={alt}
-          sizes={sizes}
-          quality={75}
-          priority={priority}
-          fetchPriority={priority ? 'high' : 'auto'}
-          {...(blurDataURL
-            ? { placeholder: 'blur' as const, blurDataURL }
-            : {})}
-          className={cn(
-            'block h-auto w-full max-w-full',
-            'transition-opacity duration-500 ease-out',
-            ready ? 'relative opacity-100' : 'absolute left-0 top-0 opacity-0'
-          )}
-          onLoad={reveal}
-          onError={reveal}
-        />
-      )}
+        {shouldLoad && (
+          <Image
+            src={photo.src}
+            width={photo.width}
+            height={photo.height}
+            alt={alt}
+            sizes={sizes}
+            quality={75}
+            priority={priority}
+            fetchPriority={priority ? 'high' : 'auto'}
+            {...(blurDataURL
+              ? { placeholder: 'blur' as const, blurDataURL }
+              : {})}
+            className={cn(
+              'block h-auto w-full max-w-full',
+              'transition-opacity duration-500 ease-out',
+              ready ? 'opacity-100' : 'opacity-0'
+            )}
+            onLoad={reveal}
+            onError={reveal}
+          />
+        )}
+      </div>
     </figure>
   )
 }

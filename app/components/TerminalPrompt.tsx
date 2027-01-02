@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { FormEvent, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { cv } from '@/lib/cv'
 import { contactLinks, featuredProjects, otherProjects, site, skillGroups } from '@/lib/site'
 import type { SpotifySummary, SpotifyTrack } from '@/lib/spotify'
 import type { SteamSummary } from '@/lib/steam'
@@ -14,6 +15,7 @@ type Segment = {
   tone: Tone
   href?: string
   external?: boolean
+  download?: string
 }
 
 type Line = {
@@ -34,6 +36,7 @@ const commands = [
   { name: 'work', hint: 'projects' },
   { name: 'skills', hint: 'stack' },
   { name: 'contact', hint: 'how to reach me' },
+  { name: 'cv', hint: 'download résumé PDF' },
   { name: 'jpg', hint: 'photography' },
   { name: 'steam', hint: 'recently played' },
   { name: 'spotify', hint: 'now playing' },
@@ -168,6 +171,33 @@ function trackItem(track: SpotifyTrack): Line {
       ]
 
   return item(segments)
+}
+
+function buildCvLines(): Line[] {
+  return [
+    heading('cv'),
+    textLine('fetching résumé...', 'meta'),
+    textLine(`writing ${cv.fileName}`, 'meta'),
+    item([
+      {
+        text: cv.fileName,
+        tone: 'link',
+        href: cv.href,
+        download: cv.fileName,
+      },
+    ]),
+    textLine('download started.', 'meta'),
+  ]
+}
+
+function triggerCvDownload() {
+  const link = document.createElement('a')
+  link.href = cv.href
+  link.download = cv.fileName
+  link.rel = 'noopener'
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
 }
 
 function buildSpotifyLines(summary: SpotifySummary): Line[] {
@@ -316,6 +346,10 @@ function buildCommandLines(raw: string): Line[] | LiveCommand | 'clear' {
     ]
   }
 
+  if (command === 'cv' || command === 'resume') {
+    return buildCvLines()
+  }
+
   if (command === 'jpg') {
     return [
       heading('jpg'),
@@ -386,6 +420,13 @@ function SegmentView({ segment, complete }: { segment: Segment; complete: boolea
   }
   if (segment.tone === 'link' && segment.href && complete) {
     if (segment.href.startsWith('/')) {
+      if (segment.download) {
+        return (
+          <a href={segment.href} download={segment.download}>
+            {segment.text}
+          </a>
+        )
+      }
       return <Link href={segment.href}>{segment.text}</Link>
     }
     return (
@@ -493,6 +534,7 @@ export function TerminalPrompt() {
   const [lines, setLines] = useState<Line[]>([])
   const [typedCount, setTypedCount] = useState(0)
   const [liveCommand, setLiveCommand] = useState<LiveCommand | null>(null)
+  const pendingCvDownload = useRef(false)
 
   const totalChars = useMemo(() => outputLength(lines), [lines])
   const isTypewriterReady = useTypewriterReady()
@@ -537,11 +579,19 @@ export function TerminalPrompt() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTypedCount(totalChars)
       setStatus('ready')
+      if (pendingCvDownload.current) {
+        pendingCvDownload.current = false
+        triggerCvDownload()
+      }
       return
     }
 
     if (typedCount >= totalChars) {
       setStatus('ready')
+      if (pendingCvDownload.current) {
+        pendingCvDownload.current = false
+        triggerCvDownload()
+      }
       return
     }
 
@@ -562,9 +612,11 @@ export function TerminalPrompt() {
     const nextCommand = command.trim()
     if (!nextCommand) return
 
+    const { command: cmd } = parseCommand(nextCommand)
     const built = buildCommandLines(nextCommand)
     setTypedCount(0)
     setCommand('')
+    pendingCvDownload.current = built !== 'clear' && (cmd === 'cv' || cmd === 'resume')
 
     if (built === 'clear') {
       setLines([])

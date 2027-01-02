@@ -427,15 +427,15 @@ html.typewriter-js [data-typewriter='boot'] {
   }
 }
 
-.gallery-photo-figure {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 320px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .gallery-photo-figure--revealed {
-    animation: gallery-photo-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: gallery-photo-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: calc(var(--gallery-stagger, 0) * 35ms);
+  }
+
+  .gallery-photo-figure--revealed.gallery-photo-figure--inview-load {
+    animation: gallery-photo-fade 0.4s ease-out both;
+    animation-delay: 0ms;
   }
 
   .portfolio-intro__line {
@@ -475,6 +475,15 @@ html.typewriter-js [data-typewriter='boot'] {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes gallery-photo-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 

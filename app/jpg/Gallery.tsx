@@ -1,20 +1,12 @@
 'use client'
 
 import { ArrowUp } from 'lucide-react'
-import { useLayoutEffect, useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { buildGalleryItems, type GalleryItem } from '@/lib/gallery-cycle-order'
 import type { PortfolioPhoto } from '@/lib/portfolio-photos'
 import type { PortfolioVideo } from '@/lib/portfolio-videos'
 import { GalleryPhoto } from './GalleryPhoto'
 import { GalleryVideos } from './GalleryVideos'
-
-function stableGalleryItems(photos: PortfolioPhoto[]): GalleryItem[] {
-  return photos.map((photo, globalIndex) => ({
-    photo,
-    key: photo.src,
-    globalIndex,
-  }))
-}
 
 const GALLERY_SIZES =
   '(max-width: 640px) calc(100vw - 1rem), (max-width: 900px) 50vw, (max-width: 1280px) 33vw, min(25vw, 520px)'
@@ -24,6 +16,8 @@ const PRIORITY_IMAGE_COUNT = 4
 type Props = {
   photos: PortfolioPhoto[]
   videos: PortfolioVideo[]
+  /** Set on the server so SSR and hydration share one shuffled order per page load. */
+  visitSeed: number
 }
 
 function GalleryEnd() {
@@ -54,16 +48,12 @@ function GalleryEnd() {
   )
 }
 
-export function Gallery({ photos, videos }: Props) {
+export function Gallery({ photos, videos, visitSeed }: Props) {
   const photoKey = useMemo(() => photos.map((p) => p.src).join('|'), [photos])
-  const [items, setItems] = useState<GalleryItem[]>(() =>
-    stableGalleryItems(photos)
+  const items = useMemo(
+    () => buildGalleryItems(photos, 1, visitSeed, photoKey),
+    [photos, photoKey, visitSeed]
   )
-
-  useLayoutEffect(() => {
-    const visitSeed = Math.floor(Math.random() * 2147483647)
-    setItems(buildGalleryItems(photos, 1, visitSeed, photoKey))
-  }, [photos, photoKey])
 
   const hasVideos = videos.length > 0
   const hasPhotos = photos.length > 0

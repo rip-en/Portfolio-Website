@@ -16,6 +16,7 @@ export default function PhotographyPage() {
   const photos = getPortfolioPhotos()
   const videos = getPortfolioVideos()
   const isEmpty = photos.length === 0 && videos.length === 0
+  const galleryVisitSeed = Math.floor(Math.random() * 2147483647)
 
   return (
     <div className="jpg-shell relative min-h-screen bg-[var(--bg)] font-mono text-[var(--on)] [overflow-anchor:none]">
@@ -27,7 +28,11 @@ export default function PhotographyPage() {
         )}
 
         <TypewriterHold>
-          <Gallery photos={photos} videos={videos} />
+          <Gallery
+            photos={photos}
+            videos={videos}
+            visitSeed={galleryVisitSeed}
+          />
         </TypewriterHold>
 
         {isEmpty && (
